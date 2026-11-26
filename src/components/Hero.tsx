@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { m, useReducedMotion } from 'framer-motion';
 import type { Profile } from '../data/types';
-import PipelineBackground from './PipelineBackground';
+import HeroSkills, { HeroSkillsLegend } from './HeroSkills';
 import { ArrowIcon, GitHubIcon, LinkedInIcon, MailIcon } from './Icons';
 
 function useTypewriter(words: string[], reduce: boolean) {
@@ -36,17 +36,15 @@ export default function Hero({ profile }: { profile: Profile }) {
   return (
     <section id="top" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-16" aria-label="Introduction">
       <div className="absolute inset-0 -z-10">
-        <PipelineBackground />
-        {/* scrim keeps the text readable over the moving pipeline */}
+        <div className="grid-dots absolute inset-0 opacity-40" />
         <div
           className="absolute inset-0"
-          style={{ background: 'linear-gradient(90deg, var(--bg) 0%, var(--scrim) 38%, transparent 70%), linear-gradient(0deg, var(--bg) 0%, transparent 25%)' }}
+          style={{ background: 'radial-gradient(ellipse at 70% 50%, transparent 0%, var(--bg) 75%), linear-gradient(0deg, var(--bg) 0%, transparent 25%)' }}
         />
-        <div className="absolute inset-0 max-md:bg-[var(--scrim)]" />
-        <div className="absolute -left-40 top-1/4 h-[420px] w-[420px] rounded-full opacity-40 blur-3xl" style={{ background: 'radial-gradient(circle, var(--glow), transparent 70%)' }} />
+        <div className="absolute -left-20 top-1/4 h-[520px] w-[520px] rounded-full opacity-40 blur-3xl" style={{ background: 'radial-gradient(circle, var(--glow), transparent 70%)' }} />
       </div>
 
-      <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1400px] items-center gap-10 px-4 py-16 sm:px-6 lg:px-10 xl:grid-cols-[minmax(0,560px)_minmax(0,1fr)] xl:gap-12">
         <div className="max-w-xl">
           <m.p custom={0} variants={item} initial="hidden" animate="show" className="eyebrow flex items-center gap-2">
             <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -137,6 +135,14 @@ export default function Hero({ profile }: { profile: Profile }) {
               </li>
             ))}
           </m.ul>
+        </div>
+
+        {/* skills orbit, fully inside its column (wide screens) */}
+        <div className="hidden flex-col items-center gap-4 xl:flex">
+          <div className="w-full max-w-[min(100%,80vh)]">
+            <HeroSkills />
+          </div>
+          <HeroSkillsLegend />
         </div>
       </div>
     </section>

@@ -41,6 +41,63 @@ export interface ArchEdge {
 export interface ArchStep {
   nodes: string[];
   caption: string;
+  /** One or two words for the lesson stepper, e.g. "Detect". Defaults to "Step n". */
+  short?: string;
+}
+
+// ── Isometric "system design" scene ────────────────────────────────
+// Coordinates are on an isometric ground grid: `c` runs toward the lower right
+// of the screen, `r` toward the lower left. One cell ≈ 22px.
+
+export type SysShape = 'block' | 'tower' | 'slab' | 'cylinder' | 'docs' | 'crowd' | 'robot' | 'rack' | 'screen' | 'safe' | 'cloud' | 'paper' | 'queue';
+
+export type SysIcon =
+  | 'database' | 'server' | 'zap' | 'globe' | 'users' | 'card' | 'id' | 'layers' | 'clock'
+  | 'checks' | 'activity' | 'network' | 'merge' | 'gauge' | 'bell' | 'file' | 'shield'
+  | 'cpu' | 'sparkles' | 'cloud' | 'code' | 'monitor' | 'bot' | 'chart' | 'lock' | 'inbox'
+  | 'box' | 'search' | 'factory' | 'phone' | 'wrench' | 'gitBranch';
+
+export interface SysObject {
+  /** Must match an `ArchNode.id`; label, tech and detail come from that node. */
+  id: string;
+  /** Defaults from the node kind (store → cylinder, others → block). */
+  shape?: SysShape;
+  icon?: SysIcon;
+  /** Ground position [c, r]. */
+  at: [number, number];
+  /** Footprint in cells. Default 2 (1.6 for cylinders). */
+  size?: number;
+  /** Draw a cluster of N copies (e.g. 3 databases, 6 servers). */
+  count?: number;
+  /** Technology logo badge (a key from components/brands.ts), or 'none'. Auto-detected from the node's tech when the scene is `rich`. */
+  logo?: string;
+  /** Where the name tag sits. Default 'below'. */
+  label?: 'below' | 'above' | 'left' | 'right' | 'none';
+}
+
+export interface SysZone {
+  label: string;
+  from: [number, number];
+  to: [number, number];
+}
+
+export interface SysFlow {
+  from: string;
+  to: string;
+  label?: string;
+  /** Control / async link rather than the data path. */
+  dashed?: boolean;
+}
+
+export interface SystemScene {
+  objects: SysObject[];
+  zones?: SysZone[];
+  /** Defaults to the architecture's edges. */
+  flows?: SysFlow[];
+  /** Use role-specific objects and technology logo badges. */
+  rich?: boolean;
+  /** Headline numbers shown above the scene. */
+  metrics?: { label: string; value: string; icon?: SysIcon }[];
 }
 
 export interface Architecture {
@@ -50,6 +107,8 @@ export interface Architecture {
   edges: ArchEdge[];
   /** "Play the pipeline" walkthrough. Optional. */
   steps?: ArchStep[];
+  /** When present, the project renders as an isometric system-design scene. */
+  system?: SystemScene;
 }
 
 export interface Impact {

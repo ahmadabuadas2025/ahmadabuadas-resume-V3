@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
 import type { Project } from '../data/types';
-import ArchitectureDiagram from './ArchitectureDiagram';
+import SystemDiagram from './SystemDiagram';
+import { autoScene } from '../lib/autoScene';
 import { ExternalIcon, GitHubIcon } from './Icons';
 
 const STATUS: Record<Project['status'], { label: string; color: string }> = {
@@ -80,7 +81,7 @@ export default function ProjectCard({ project: p, compact = false, highlight }: 
             >
               <div className="mt-5">
                 {compact && <p className="mb-3 text-sm leading-relaxed text-muted"><span className="font-semibold text-ink">The problem: </span>{p.problem}</p>}
-                <ArchitectureDiagram arch={p.architecture} title={p.title} />
+                <SystemDiagram arch={p.architecture} scene={p.architecture.system ?? autoScene(p.architecture)} title={p.title} />
               </div>
             </m.div>
           )}

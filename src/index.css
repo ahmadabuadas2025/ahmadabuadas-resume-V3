@@ -1,10 +1,11 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant dark (&:where([data-theme], [data-theme] *));
 
 /* ── Design tokens ─────────────────────────────────────────────── */
+/* Midnight: navy with teal and amber */
 :root,
-[data-theme='dark'] {
+[data-theme='midnight'] {
   --bg: #0b1020;
   --surface: #10172d;
   --card: #141c36;
@@ -35,7 +36,69 @@
   color-scheme: dark;
 }
 
-[data-theme='light'] {
+/* Obsidian: near-black with electric cyan */
+[data-theme='obsidian'] {
+  --bg: #050608;
+  --surface: #0b0d11;
+  --card: #11141a;
+  --card-2: #161a22;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #f5f7fa;
+  --muted: #a3acbd;
+  --faint: #8790a3;
+  --accent: #00e5ff;
+  --accent-2: #ffc53d;
+  --accent-3: #b388ff;
+  --accent-ink: #00161a;
+  --glow: rgba(0, 229, 255, 0.35);
+  --scrim: rgba(5, 6, 8, 0.8);
+  --k-source: #9aa4b6;
+  --k-ingest: #38bdf8;
+  --k-process: #b388ff;
+  --k-store: #00e5ff;
+  --k-ai: #ff5cf0;
+  --k-rules: #ffc53d;
+  --k-output: #ff8a3d;
+  --k-ui: #b6f35a;
+  --k-infra: #7dd3fc;
+  color-scheme: dark;
+}
+
+/* Aurora: deep violet with pink and gold */
+[data-theme='aurora'] {
+  --bg: #0c0a1d;
+  --surface: #120f2a;
+  --card: #17133a;
+  --card-2: #1d1846;
+  --border: rgba(196, 181, 253, 0.14);
+  --border-strong: rgba(196, 181, 253, 0.3);
+  --text: #f1edff;
+  --muted: #a99fd0;
+  --faint: #9289bd;
+  --accent: #f472b6;
+  --accent-2: #fcd34d;
+  --accent-3: #818cf8;
+  --accent-ink: #2a0718;
+  --glow: rgba(244, 114, 182, 0.35);
+  --scrim: rgba(12, 10, 29, 0.8);
+  --k-source: #a5a0c8;
+  --k-ingest: #67e8f9;
+  --k-process: #a78bfa;
+  --k-store: #2dd4bf;
+  --k-ai: #f472b6;
+  --k-rules: #fcd34d;
+  --k-output: #fb923c;
+  --k-ui: #86efac;
+  --k-infra: #93c5fd;
+  color-scheme: dark;
+}
+
+
+/* ── Light and mixed themes ─────────────────────────────────────── */
+
+/* Daylight: fully light */
+[data-theme='daylight'] {
   --bg: #f5f6fb;
   --surface: #eceff7;
   --card: #ffffff;
@@ -51,7 +114,6 @@
   --accent-ink: #ffffff;
   --glow: rgba(13, 128, 118, 0.22);
   --scrim: rgba(245, 246, 251, 0.82);
-
   --k-source: #64748b;
   --k-ingest: #0284c7;
   --k-process: #4f46e5;
@@ -61,8 +123,141 @@
   --k-output: #ea580c;
   --k-ui: #4d7c0f;
   --k-infra: #0369a1;
-
   color-scheme: light;
+}
+
+/* Studio: warm light page; header, hero and diagram stages are dark */
+[data-theme='studio'] {
+  --bg: #f3f1ec;
+  --surface: #e9e6df;
+  --card: #ffffff;
+  --card-2: #f7f5f0;
+  --border: rgba(20, 20, 30, 0.1);
+  --border-strong: rgba(20, 20, 30, 0.2);
+  --text: #16181f;
+  --muted: #4c5263;
+  --faint: #646a7c;
+  --accent: #3b5bdb;
+  --accent-2: #c2410c;
+  --accent-3: #7c3aed;
+  --accent-ink: #ffffff;
+  --glow: rgba(59, 91, 219, 0.22);
+  --scrim: rgba(243, 241, 236, 0.82);
+  --k-source: #64748b;
+  --k-ingest: #0284c7;
+  --k-process: #4f46e5;
+  --k-store: #0d8076;
+  --k-ai: #c026d3;
+  --k-rules: #b45309;
+  --k-output: #ea580c;
+  --k-ui: #4d7c0f;
+  --k-infra: #0369a1;
+  color-scheme: light;
+}
+[data-theme='studio'] header,
+[data-theme='studio'] #top,
+[data-theme='studio'] .sys,
+[data-theme='studio'] footer {
+  --bg: #0e1016;
+  --surface: #151823;
+  --card: #1a1e2b;
+  --card-2: #20253a;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #eef0f7;
+  --muted: #9aa1b8;
+  --faint: #858ca3;
+  --accent: #6d8bff;
+  --accent-2: #fb923c;
+  --accent-3: #a78bfa;
+  --accent-ink: #071033;
+  --glow: rgba(109, 139, 255, 0.35);
+  --scrim: rgba(14, 16, 22, 0.8);
+  --k-source: #94a3b8;
+  --k-ingest: #38bdf8;
+  --k-process: #818cf8;
+  --k-store: #2dd4bf;
+  --k-ai: #e879f9;
+  --k-rules: #f5b544;
+  --k-output: #fb923c;
+  --k-ui: #a3e635;
+  --k-infra: #7dd3fc;
+  color-scheme: dark;
+  color: var(--text);
+}
+[data-theme='studio'] #top,
+[data-theme='studio'] footer {
+  background: var(--bg);
+}
+
+/* Contrast: cool light page; every card is a dark panel */
+[data-theme='contrast'] {
+  --bg: #eef1f5;
+  --surface: #e3e8ef;
+  --card: #ffffff;
+  --card-2: #f6f8fb;
+  --border: rgba(11, 18, 32, 0.12);
+  --border-strong: rgba(11, 18, 32, 0.24);
+  --text: #0b1220;
+  --muted: #44506a;
+  --faint: #5b6680;
+  --accent: #0f766e;
+  --accent-2: #b45309;
+  --accent-3: #4338ca;
+  --accent-ink: #ffffff;
+  --glow: rgba(15, 118, 110, 0.22);
+  --scrim: rgba(238, 241, 245, 0.82);
+  --k-source: #64748b;
+  --k-ingest: #0284c7;
+  --k-process: #4f46e5;
+  --k-store: #0d8076;
+  --k-ai: #c026d3;
+  --k-rules: #b45309;
+  --k-output: #ea580c;
+  --k-ui: #4d7c0f;
+  --k-infra: #0369a1;
+  color-scheme: light;
+}
+[data-theme='contrast'] .card,
+[data-theme='contrast'] .sys {
+  --bg: #0b1020;
+  --surface: #10172d;
+  --card: #141c36;
+  --card-2: #19223f;
+  --border: rgba(148, 163, 209, 0.14);
+  --border-strong: rgba(148, 163, 209, 0.28);
+  --text: #e8ecf8;
+  --muted: #8f99b8;
+  --faint: #7d88aa;
+  --accent: #2dd4bf;
+  --accent-2: #f5b544;
+  --accent-3: #818cf8;
+  --accent-ink: #04201c;
+  --glow: rgba(45, 212, 191, 0.35);
+  --scrim: rgba(11, 16, 32, 0.78);
+  --k-source: #94a3b8;
+  --k-ingest: #38bdf8;
+  --k-process: #818cf8;
+  --k-store: #2dd4bf;
+  --k-ai: #e879f9;
+  --k-rules: #f5b544;
+  --k-output: #fb923c;
+  --k-ui: #a3e635;
+  --k-infra: #7dd3fc;
+  color-scheme: dark;
+  color: var(--text);
+}
+
+/* light surfaces get soft shadows instead of glow */
+[data-theme='daylight'] .card,
+[data-theme='studio'] .card {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 28px rgba(15, 23, 42, 0.06);
+}
+[data-theme='contrast'] .card {
+  box-shadow: 0 10px 30px -12px rgba(11, 18, 32, 0.45);
+}
+[data-theme='daylight'] .sys {
+  --sys-shadow: rgba(60, 45, 20, 0.12);
 }
 
 @theme inline {
@@ -176,9 +371,6 @@ button.chip[aria-pressed='true'] {
   border: 1px solid var(--border);
   border-radius: 20px;
 }
-[data-theme='light'] .card {
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 28px rgba(15, 23, 42, 0.06);
-}
 
 .btn {
   display: inline-flex;
@@ -203,6 +395,39 @@ button.chip[aria-pressed='true'] {
   background: color-mix(in srgb, var(--card) 70%, transparent);
 }
 .btn-ghost:hover { border-color: var(--accent); }
+
+/* isometric system-design scenes */
+.sys { --sys-shadow: rgba(0, 0, 0, 0.32); }
+.sys-obj { cursor: pointer; outline: none; }
+.sys-obj:focus-visible .sys-hit { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 3; }
+.sys-ring { animation: sys-ring 1.8s ease-in-out infinite; }
+.sys-led { animation: sys-led 1.6s ease-in-out infinite; }
+@keyframes sys-led { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.sys-eye { animation: sys-eye 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes sys-eye { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.15); } }
+.sys-chart { stroke-dasharray: 160; animation: sys-chart 3.2s ease-in-out infinite; }
+@keyframes sys-chart { 0% { stroke-dashoffset: 160; } 60%, 100% { stroke-dashoffset: 0; } }
+.sys-dial { animation: sys-dial 6s ease-in-out infinite; }
+@keyframes sys-dial { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(140deg); } 60% { transform: rotate(-60deg); } }
+.sys-msg { animation: sys-msg 2.4s ease-in-out infinite; }
+@keyframes sys-msg { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.sys-badge { animation: sys-badge 3.6s ease-in-out infinite; }
+@keyframes sys-badge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes sys-ring {
+  0%, 100% { stroke-opacity: 0.9; }
+  50% { stroke-opacity: 0.25; }
+}
+
+/* hero skills orbit */
+.hero-ring { animation: hero-spin 90s linear infinite; }
+@keyframes hero-spin { to { transform: rotate(360deg); } }
+.hero-orbit:hover .hero-ring { animation-play-state: paused; }
+.hero-dash { animation: hero-dash 10s linear infinite; }
+@keyframes hero-dash { to { stroke-dashoffset: -18; } }
+.hero-bob { animation: hero-bob 4s ease-in-out infinite; }
+@keyframes hero-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.hero-pulse { animation: hero-pulse 2.8s ease-out infinite; }
+@keyframes hero-pulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.9); opacity: 0; } }
 
 /* architecture packets glow */
 .packet {

@@ -19,7 +19,7 @@ LinkedIn content. Items marked ❓ need your confirmation.
 | Group | Skills |
 |---|---|
 | AI / ML | PyTorch, TensorFlow, scikit-learn, XGBoost, LLMs, RAG, fine-tuning (OpenAI, Vertex AI), LangChain, LlamaIndex, agentic AI, anomaly detection |
-| Data engineering | PySpark, Spark/Scala, Hadoop (HDFS, Hive, Impala, Sqoop, Oozie), Kafka, Airflow, dbt, Databricks, Talend, Alteryx |
+| Data engineering | PySpark, Spark/Scala, Hadoop (HDFS, Hive, Impala, Sqoop, Oozie), Kafka, Airflow, Snowpark, SnowSQL, Databricks, Talend, Alteryx |
 | Warehouses & DBs | Snowflake, Redshift, Postgres, Oracle, SQL Server, MySQL, MongoDB, Cassandra, HBase, vector DBs (Pinecone, Chroma, Milvus, Astra DB) |
 | Backend & languages | Python, SQL, Scala, Java, R, JavaScript/TypeScript, FastAPI, Flask, Ruby on Rails |
 | Frontend & BI | React, Next.js, Tailwind, Streamlit, R Shiny, Tableau, Power BI, SSRS |
@@ -32,14 +32,14 @@ LinkedIn content. Items marked ❓ need your confirmation.
 2. **Kelvin Inc.** · IT/OT Data Engineer · Mar 2022 – Sep 2022
 3. **Johnson & Johnson Vision Care** · Software Data Engineer · Apr 2019 – Apr 2022
 4. **Fibertex Nonwovens** · Software Data Engineer · Aug 2016 – Oct 2018
-5. **Ministry of Public Works & Housing, Jordan** · Junior Engineer · Feb 2012 – Mar 2016
+5. ~~Ministry of Public Works & Housing, Jordan~~ (removed from the site)
 - **Education:** Master's in Information Technology (Big Data). School and year ❓
 
 ## Professional projects (at work)
 | # | Project | Employer | Status | Architecture sketch |
 |---|---|---|---|---|
 | 1 | Cross-market reconciliation platform | Citi | `draft` | Teradata/HDFS → PySpark transforms → Hive → validation → Autosys/Jenkins/RLM CI/CD → reports |
-| 2 | AML transaction monitoring & detection (L1–L5 typologies) | Citi ❓ (or advisory work?) | `draft` | Transactions → Snowflake/dbt → Airflow → rules + anomaly + graph detection → risk score → alerts and regulatory reports |
+| 2 | AML transaction monitoring & detection (L1–L5 typologies) | Citi ❓ (or advisory work?) | `draft` | Airflow + Linux shell (SnowSQL/Snowpark) → L1 raw (6 tables) → L2 clean → L4 flat table + 23 rules (CEP1, TPP1…) → L5 alerts → AIP investigation platform |
 | 3 | Hive → Snowflake migration agent (LLM) | Citi ❓ | `draft` | Hive DDL/SQL → LLM conversion agent → lineage mapping → Snowflake validation |
 | 4 | Kelvin device-to-cloud bridges + POV UI | Kelvin | ready | OPC/MQTT bridges → Kelvin platform (AWS) → Snowflake → Streamlit POV |
 | 5 | EDHR + Raw Material Tracking (real-time manufacturing) | J&J Vision | ready | PLC/DeviceWise triggers → Oracle → Java web apps |

@@ -1,22 +1,20 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="obsidian">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ahmad Abuadas · Big Data & AI Engineer</title>
-    <meta name="description" content="Ahmad Abuadas: big data and AI engineer at Citi. Pipelines, AML analytics and LLM agents, shown as live architecture maps." />
+    <meta name="description" content="Ahmad Abuadas: AI and data engineer at Citi. Data engineering, data science, big data and LLM agents, shown as live system-design diagrams." />
     <meta property="og:title" content="Ahmad Abuadas · Big Data & AI Engineer" />
     <meta property="og:description" content="Pipelines, AML analytics and LLM agents, shown as live architecture maps." />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#0B1020" />
+    <meta name="theme-color" content="#050608" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
       (function () {
         var t = null;
         try { t = localStorage.getItem('theme'); } catch (e) {}
-        if (t !== 'light' && t !== 'dark') {
-          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        }
+        if (['obsidian', 'midnight', 'aurora', 'daylight', 'studio', 'contrast'].indexOf(t) < 0) t = 'obsidian';
         document.documentElement.setAttribute('data-theme', t);
       })();
     </script>

@@ -10,7 +10,7 @@ import Hero from './components/Hero';
 const Below = lazy(() => import('./Below'));
 
 export default function App() {
-  const { theme, toggle } = useTheme();
+  const { theme, setTheme } = useTheme();
   const [ready, setReady] = useState(false);
 
   // Paint the hero first, then mount the rest when the browser is idle
@@ -27,7 +27,7 @@ export default function App() {
   return (
     <LazyMotion features={loadFeatures} strict>
     <MotionConfig reducedMotion="user">
-      <Header name={portfolio.profile.name} theme={theme} onToggleTheme={toggle} />
+      <Header name={portfolio.profile.name} theme={theme} onTheme={setTheme} />
       <main>
         <Hero profile={portfolio.profile} />
         {ready && (
