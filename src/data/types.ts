@@ -181,6 +181,8 @@ export interface Profile {
   /** Headshot shown next to the name in the hero (path under /public). */
   photo?: string;
   stats: Impact[];
+  /** Discipline chips shown under the intro, e.g. { emoji: '📊', label: 'Data Scientist' }. */
+  disciplines?: { emoji: string; label: string }[];
 }
 
 export interface Portfolio {

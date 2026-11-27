@@ -92,7 +92,30 @@ export default function Hero({ profile }: { profile: Profile }) {
             {profile.pitch}
           </m.p>
 
-          <m.dl custom={4} variants={item} initial="hidden" animate="show" className="mt-8 grid grid-cols-3 gap-3">
+          {profile.disciplines && (
+            <m.ul custom={3.5} variants={item} initial="hidden" animate="show" className="mt-5 flex flex-wrap gap-2" aria-label="Disciplines">
+              {profile.disciplines.map((d, i) => (
+                <m.li
+                  key={d.label}
+                  initial={reduce ? false : { opacity: 0, y: 8, scale: 0.9 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ delay: 0.45 + i * 0.07, type: 'spring', stiffness: 300, damping: 20 }}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card/80 px-3 py-1.5 text-[0.8rem] font-medium text-ink backdrop-blur transition-colors hover:border-accent"
+                >
+                  <span aria-hidden="true">{d.emoji}</span>
+                  {d.label}
+                </m.li>
+              ))}
+            </m.ul>
+          )}
+
+          <m.dl
+            custom={4}
+            variants={item}
+            initial="hidden"
+            animate="show"
+            className={`mt-6 grid gap-3 ${profile.stats.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}
+          >
             {profile.stats.map(s => (
               <div key={s.label} className="card px-3 py-3 sm:px-4">
                 <dt className="sr-only">{s.label}</dt>

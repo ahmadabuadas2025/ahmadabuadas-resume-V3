@@ -23,8 +23,16 @@ export const portfolio: Portfolio = {
     photo: '/ahmad.webp',
     stats: [
       { value: '10+', label: 'years building software' },
-      { value: '50+', label: 'markets reconciled at Citi' },
       { value: '4', label: 'industries: banking, med-device, manufacturing, energy' },
+    ],
+    disciplines: [
+      { emoji: '👨‍💻', label: 'Software' },
+      { emoji: '⚙️', label: 'AI & ML' },
+      { emoji: '⛏️', label: 'Data Engineer' },
+      { emoji: '📊', label: 'Data Scientist' },
+      { emoji: '📈', label: 'Big Data' },
+      { emoji: '⚙️', label: 'IoT Engineer' },
+      { emoji: '🤖', label: 'PLC & HMI Developer' },
     ],
   },
 
